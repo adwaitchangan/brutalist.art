@@ -38,6 +38,7 @@ export const ClaudeWindow916: React.FC<ClaudeWindow916Props> = ({
   const PAD_X = (width - CARD_W) / 2;
   const FONT_HEADING = height * 0.024;  // ~46px at 1920
   const _fs = fillScale ?? 1;
+  const _vPad = 1 + (_fs - 1) * 4.0;
   const FONT_LINE = height * 0.017 * _fs;     // ~33px at 1920
   // Pre-formatted content (numbered:false) cannot wrap without destroying its
   // column alignment, so size the mono type to the LONGEST line instead.
@@ -61,7 +62,7 @@ export const ClaudeWindow916: React.FC<ClaudeWindow916Props> = ({
         overflow: 'hidden',
         transform: `scale(${clamp(cardIn, 0, 1)})`,
         opacity: clamp(cardIn, 0, 1),
-        maxHeight: height * 0.65,
+        maxHeight: height * Math.min(0.65 + (_fs - 1) * 0.12, 0.80),
       }}>
         {/* Title bar */}
         <div style={{
@@ -78,7 +79,7 @@ export const ClaudeWindow916: React.FC<ClaudeWindow916Props> = ({
         </div>
 
         {/* Body */}
-        <div style={{ padding: `${height * 0.025}px ${width * 0.06}px ${height * 0.028}px` }}>
+        <div style={{ padding: `${height * 0.025 * _vPad}px ${width * 0.06}px ${height * 0.028 * _vPad}px` }}>
           {/* Heading */}
           <div style={{
             fontFamily: SERIF,
@@ -122,7 +123,7 @@ export const ClaudeWindow916: React.FC<ClaudeWindow916Props> = ({
                   whiteSpace: numbered ? 'normal' : 'pre',
                   fontSize: numbered ? FONT_LINE : FONT_PRE,
                   color: CLAUDE.INK,
-                  lineHeight: 1.55,
+                  lineHeight: 1.55 + (_fs - 1) * 1.0,
                 }}>
                   {line}
                 </span>

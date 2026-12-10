@@ -118,7 +118,9 @@ export const CwcConceptCard: React.FC<CwcConceptCardProps> = ({ eyebrow, title, 
   const PAD_X = width * 0.10;
   // Type scales with the card so a wider card is not just more whitespace.
   const tScale   = fillScale ?? 1;
-  const cardFrac = 0.76 * tScale;
+  // 0.88 of frame is the title-safe limit; past that the card bleeds, so the
+  // card stops widening and only the type keeps growing.
+  const cardFrac = Math.min(0.76 * tScale, 0.88);
   const cardIn = spring({ frame, fps, config: { damping: 28, stiffness: 110, mass: 0.9 } });
   const bodyIn = spring({ frame: frame - 20, fps, config: { damping: 26, stiffness: 100, mass: 0.9 } });
   const sparkIn = spring({ frame: frame - 50, fps, config: { damping: 28, stiffness: 100, mass: 0.8 } });

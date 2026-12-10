@@ -65,6 +65,8 @@ export const ClaudeWindow: React.FC<ClaudeWindowProps> = ({
   // type with it; everything below derives from these two numbers.
   const cardW = width ?? 1100;
   const fs = fontSize ?? 19;
+  // grows with the type, so a scaled-up card is not just tighter text
+  const vPad = 1 + Math.max(0, fs / 19 - 1) * 4.0;
 
   const cardIn = spring({ frame,        fps, config: { damping: 28, stiffness: 140, mass: 0.8 } });
   const headIn = spring({ frame: frame - 8, fps, config: { damping: 28, stiffness: 140, mass: 0.8 } });
@@ -105,7 +107,7 @@ export const ClaudeWindow: React.FC<ClaudeWindowProps> = ({
         </div>
 
         {/* Body */}
-        <div style={{ padding: '30px 40px 36px' }}>
+        <div style={{ padding: `${Math.round(30 * vPad)}px 40px ${Math.round(36 * vPad)}px` }}>
           {/* Heading */}
           <div style={{
             fontFamily: SERIF,
@@ -148,7 +150,7 @@ export const ClaudeWindow: React.FC<ClaudeWindowProps> = ({
                   fontFamily: numbered ? SANS : MONO,
                   fontSize: fs,
                   color: CLAUDE.INK,
-                  lineHeight: 1.55,
+                  lineHeight: 1.55 + Math.max(0, fs / 19 - 1) * 0.35,
                   whiteSpace: numbered ? 'normal' : 'pre',
                 }}>
                   {line}
